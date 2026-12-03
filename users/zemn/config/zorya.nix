@@ -41,12 +41,12 @@
             right = [ ];
           };
           "HDMI-A-1" = {
-            left = [ "workspaces" ];
+            left = [ "hyprland-workspaces" ];
             center = [ "spotify" ];
             right = [ "clock" ];
           };
           "DP-3" = {
-            left = [ "workspaces" ];
+            left = [ "hyprland-workspaces" ];
             center = [
               "cpu"
               "ram"
