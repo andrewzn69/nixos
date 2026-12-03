@@ -37,7 +37,7 @@
         layouts = {
           "*" = {
             left = [ ];
-            center = [ "workspaces" ];
+            center = [ "hyprland-workspaces" ];
             right = [ ];
           };
           "HDMI-A-1" = {

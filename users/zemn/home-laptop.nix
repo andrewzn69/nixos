@@ -10,20 +10,60 @@ in
 
   wayland.windowManager.hyprland.settings = {
     monitor = lib.mkForce [
-      { output = "eDP-1"; mode = "preferred"; position = "auto"; scale = 2; }
-      { output = ""; mode = "preferred"; position = "auto"; scale = 1; }
+      {
+        output = "eDP-1";
+        mode = "preferred";
+        position = "auto";
+        scale = 2;
+      }
+      {
+        output = "";
+        mode = "preferred";
+        position = "auto";
+        scale = 1;
+      }
     ];
     workspace_rule = lib.mkForce [
-      { workspace = "1"; monitor = "eDP-1"; }
-      { workspace = "2"; monitor = "eDP-1"; }
-      { workspace = "3"; monitor = "eDP-1"; }
-      { workspace = "4"; monitor = "eDP-1"; }
-      { workspace = "5"; monitor = "eDP-1"; }
-      { workspace = "6"; monitor = "eDP-1"; }
-      { workspace = "7"; monitor = "eDP-1"; }
-      { workspace = "8"; monitor = "eDP-1"; }
-      { workspace = "9"; monitor = "eDP-1"; }
-      { workspace = "10"; monitor = "eDP-1"; }
+      {
+        workspace = "1";
+        monitor = "eDP-1";
+      }
+      {
+        workspace = "2";
+        monitor = "eDP-1";
+      }
+      {
+        workspace = "3";
+        monitor = "eDP-1";
+      }
+      {
+        workspace = "4";
+        monitor = "eDP-1";
+      }
+      {
+        workspace = "5";
+        monitor = "eDP-1";
+      }
+      {
+        workspace = "6";
+        monitor = "eDP-1";
+      }
+      {
+        workspace = "7";
+        monitor = "eDP-1";
+      }
+      {
+        workspace = "8";
+        monitor = "eDP-1";
+      }
+      {
+        workspace = "9";
+        monitor = "eDP-1";
+      }
+      {
+        workspace = "10";
+        monitor = "eDP-1";
+      }
     ];
     on = lib.mkForce {
       _args = [
@@ -39,9 +79,32 @@ in
     };
     config.input.touchpad.natural_scroll = true;
     bind = [
-      { _args = [ "CTRL + SHIFT + 4" (mkLuaInline "hl.dsp.exec_cmd(\"grimblast copy area\")") ]; }
-      { _args = [ "XF86MonBrightnessUp" (mkLuaInline "hl.dsp.exec_cmd(\"brightnessctl -e4 -n2 set 5%+\")") { locked = true; repeating = true; } ]; }
-      { _args = [ "XF86MonBrightnessDown" (mkLuaInline "hl.dsp.exec_cmd(\"brightnessctl -e4 -n2 set 5%-\")") { locked = true; repeating = true; } ]; }
+      {
+        _args = [
+          "CTRL + SHIFT + 4"
+          (mkLuaInline "hl.dsp.exec_cmd(\"grimblast copy area\")")
+        ];
+      }
+      {
+        _args = [
+          "XF86MonBrightnessUp"
+          (mkLuaInline "hl.dsp.exec_cmd(\"brightnessctl -e4 -n2 set 5%+\")")
+          {
+            locked = true;
+            repeating = true;
+          }
+        ];
+      }
+      {
+        _args = [
+          "XF86MonBrightnessDown"
+          (mkLuaInline "hl.dsp.exec_cmd(\"brightnessctl -e4 -n2 set 5%-\")")
+          {
+            locked = true;
+            repeating = true;
+          }
+        ];
+      }
     ];
   };
 
@@ -54,7 +117,7 @@ in
 
   programs.zorya.settings = {
     bar.layouts."eDP-1" = {
-      left = [ "workspaces" ];
+      left = [ "hyprland-workspaces" ];
       center = [ ];
       right = [
         "cpu"
