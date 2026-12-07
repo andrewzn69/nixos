@@ -19,6 +19,7 @@
           primary = "#B36656";
           secondary = "#98971A";
           tertiary = "#458588";
+          icon = "#B36656";
         };
         fonts = {
           family = "Cantarell";
