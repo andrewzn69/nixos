@@ -27,8 +27,10 @@
         spacing = {
           margin = 10;
           padding = 8;
-          borderWidth = 2;
-          borderRadius = 0;
+        };
+        border = {
+          width = 2;
+          radius = 0;
         };
       };
 
@@ -57,10 +59,65 @@
           };
         };
         spacing = {
+          padding = 0;
           paddingLarge = 16;
-          workspaceSpacing = 4;
-          workspaceSize = 14;
-          workspacePillWidth = 36;
+        };
+        border = {
+          width = 0;
+        };
+        colors = {
+          background = "transparent";
+        };
+      };
+
+      widgets = {
+        "*" = {
+          fonts = {
+            iconFamily = "Symbols Nerd Font";
+          };
+          spacing = {
+            gap = 6;
+            paddingX = 16;
+          };
+          border = {
+            radius = 0;
+          };
+        };
+        "hyprland-workspaces".spacing = {
+          padding = 12;
+          paddingX = 12;
+          gap = 8;
+          buttonSize = 14;
+          activeWidth = 36;
+        };
+        cpu = {
+          icon = "";
+          interval = "2s";
+        };
+        ram = {
+          icon = "";
+          interval = "2s";
+          format = "bytes";
+          show = "used";
+        };
+        disk = {
+          icon = "󰋊";
+          interval = "2s";
+          format = "bytes";
+          show = "free";
+          mount = "/";
+        };
+        clock = {
+          icon = "";
+          interval = "1s";
+          format = "%H:%M";
+        };
+        network = {
+          icon.upload = "󰜷";
+          icon.download = "󰜮";
+          interval = "2s";
+          unit = "bytes";
+          prefix = "binary";
         };
       };
 
@@ -77,11 +134,6 @@
           sizeSummary = 14;
           sizeBody = 12;
         };
-      };
-
-      polling = {
-        default = 2000;
-        clock = 1000;
       };
     };
   };
