@@ -62,13 +62,16 @@ in
     lib.mapAttrsRecursive (path: _: lib.concatStringsSep "." path) defaults
   );
 
+  # color sits under default so a role can later get child roles without breaking apps
   resolve =
     variant: palette: authored:
     lib.mapAttrsRecursive (
-      path: default:
+      path: fallback:
       let
-        color = lib.splitString "-" (default variant);
+        color = lib.splitString "-" (fallback variant);
       in
-      lib.toLower (lib.attrByPath path palette.${lib.head color}.${lib.last color} authored)
+      {
+        default = lib.toLower (lib.attrByPath path palette.${lib.head color}.${lib.last color} authored);
+      }
     ) defaults;
 }

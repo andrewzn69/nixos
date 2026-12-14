@@ -69,7 +69,7 @@ in
               "dim"
             ] (_: colorOption)
           );
-          ui = lib.mapAttrsRecursive (_: _: colorOption) ui.defaults;
+          ui = lib.mapAttrsRecursive (_: _: { default = colorOption; }) ui.defaults;
         };
       };
       readOnly = true;
