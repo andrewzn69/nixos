@@ -6,7 +6,8 @@ let
   abs = number: if number < 0 then -number else number;
   round = number: builtins.floor (number + 0.5);
 
-  remainder = number: divisor: number - divisor * builtins.floor (number / divisor);
+  # float division, integer division rounds negatives toward zero before floor runs
+  remainder = number: divisor: number - divisor * builtins.floor (number / (divisor * 1.0));
 
   readChannel = hex: start: lib.fromHexString (builtins.substring start 2 hex) / 255.0;
 
