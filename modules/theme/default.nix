@@ -5,6 +5,7 @@ let
 
   hsl = import ./hsl.nix { inherit lib; };
   palette = import ./expand-palette.nix { inherit lib hsl; };
+  syntax = import ./resolve-syntax.nix { inherit lib; };
   ui = import ./resolve-ui.nix { inherit lib; };
 
   nixFilesIn =
@@ -17,7 +18,16 @@ let
       file: _: lib.nameValuePair (lib.removeSuffix ".nix" file) (dir + "/${file}")
     ) nixFiles;
 
-  systems = lib.mapAttrs (_: file: import file { inherit lib palette ui; }) (nixFilesIn ./systems);
+  systemArguments = {
+    inherit
+      lib
+      palette
+      syntax
+      ui
+      ;
+  };
+
+  systems = lib.mapAttrs (_: file: import file systemArguments) (nixFilesIn ./systems);
   themes = lib.mapAttrs (_: import) (nixFilesIn ./themes);
 
   theme = themes.${cfg.name};
@@ -69,11 +79,12 @@ in
               "dim"
             ] (_: colorOption)
           );
+          syntax = syntax.nest (lib.genAttrs syntax.roles (_: colorOption));
           ui = lib.mapAttrsRecursive (_: _: { default = colorOption; }) ui.defaults;
         };
       };
       readOnly = true;
-      description = "Tinted8 palette and ui colors of selected theme and variant.";
+      description = "Tinted8 palette, syntax and ui colors of selected theme and variant.";
     };
   };
 
@@ -113,10 +124,12 @@ in
     theme.colors =
       let
         expandedPalette = palette.expand converted.palette;
+        resolvedSyntax = syntax.resolve cfg.variant expandedPalette (flatten (converted.syntax or { }));
         resolvedUi = ui.resolve cfg.variant expandedPalette (converted.ui or { });
       in
       {
         palette = expandedPalette;
+        syntax = resolvedSyntax;
         ui = resolvedUi;
       };
   };

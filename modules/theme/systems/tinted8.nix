@@ -3,6 +3,7 @@
 {
   lib,
   palette,
+  syntax,
   ui,
   ...
 }:
@@ -19,6 +20,7 @@ in
 
   optional =
     map (key: "palette.${key}") (lib.subtractLists palette.required paletteKeys)
+    ++ map (role: "syntax.${role}") syntax.roles
     ++ map (role: "ui.${role}") ui.roles;
 
   toTinted8 = lib.id;
