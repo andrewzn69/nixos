@@ -10,19 +10,10 @@ let
 in
 {
   options.spotify = {
-    client.enable = lib.mkEnableOption "the Spotify desktop client and Spicetify";
     soloist.enable = lib.mkEnableOption "Spotify Soloist as a user service";
   };
 
   config = lib.mkMerge [
-    (lib.mkIf cfg.client.enable {
-      environment.systemPackages = with pkgs; [
-        spotify
-        spicetify-cli
-
-      ];
-    })
-
     (lib.mkIf cfg.soloist.enable {
       environment.systemPackages = [ pkgs.soloist ];
 
