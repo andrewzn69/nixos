@@ -14,6 +14,7 @@
     ../../modules/tools.nix
     ../../modules/android.nix
     ../../modules/greeter.nix
+    ../../modules/theme
     ../../users/${user}
 
     # desktop-specific
@@ -34,6 +35,11 @@
     # "zsh"
   ];
   fileBrowser = "thunar";
+
+  theme = {
+    name = "crimson";
+    variant = "dark";
+  };
 
   services.hardware.openrgb.enable = true;
 

@@ -12,6 +12,7 @@
     ../../modules/shell
     ../../modules/tools.nix
     ../../modules/greeter.nix
+    ../../modules/theme
     ../../users/${user}
 
     ../../modules/hyprland
@@ -27,6 +28,11 @@
 
   shells = [ "fish" ];
   fileBrowser = "thunar";
+
+  theme = {
+    name = "crimson";
+    variant = "dark";
+  };
 
   system.stateVersion = "26.11";
 }
