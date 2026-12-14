@@ -125,7 +125,7 @@ in
       let
         expandedPalette = palette.expand converted.palette;
         resolvedSyntax = syntax.resolve cfg.variant expandedPalette (flatten (converted.syntax or { }));
-        resolvedUi = ui.resolve cfg.variant expandedPalette (converted.ui or { });
+        resolvedUi = ui.resolve cfg.variant expandedPalette (flatten (converted.ui or { }));
       in
       {
         palette = expandedPalette;

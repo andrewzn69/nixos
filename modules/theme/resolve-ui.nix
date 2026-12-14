@@ -71,7 +71,10 @@ in
         color = lib.splitString "-" (fallback variant);
       in
       {
-        default = lib.toLower (lib.attrByPath path palette.${lib.head color}.${lib.last color} authored);
+
+        default = lib.toLower (
+          authored.${lib.concatStringsSep "." path} or palette.${lib.head color}.${lib.last color}
+        );
       }
     ) defaults;
 }
