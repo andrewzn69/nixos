@@ -23,5 +23,5 @@ in
     ++ map (role: "syntax.${role}") syntax.roles
     ++ map (role: "ui.${role}") ui.roles;
 
-  toTinted8 = lib.id;
+  toTinted8 = _variant: lib.id;
 }

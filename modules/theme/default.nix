@@ -33,7 +33,7 @@ let
   theme = themes.${cfg.name};
   system = systems.${theme.system};
   authored = theme.${cfg.variant};
-  converted = system.toTinted8 authored;
+  converted = system.toTinted8 cfg.variant authored;
 
   flatten = lib.concatMapAttrs (
     name: value:
