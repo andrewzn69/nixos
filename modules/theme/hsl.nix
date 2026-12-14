@@ -58,7 +58,7 @@ in
         ownHue:
         let
           distance = abs (remainder (hue - ownHue + 180) 360 - 180);
-          strength = lib.min 1 (lib.max 0 ((120 - distance) / 60));
+          strength = lib.min 1 (lib.max 0 ((120 - distance) / 60.0));
         in
         writeChannel (darkest + spread * strength);
     in
