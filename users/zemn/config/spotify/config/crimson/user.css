@@ -12,7 +12,8 @@
 }
 
 /* plex reads thin at regular weight, bold labels and headers keep their own */
-.encore-text-body-medium {
+.encore-text-body-medium,
+.encore-text-body-small {
   font-weight: 500;
 }
 
