@@ -19,5 +19,6 @@ in
   programs.spicetify = {
     enable = lib.meta.availableOn pkgs.stdenv.hostPlatform cfg.spotifyPackage;
     wayland = true;
+    alwaysEnableDevTools = true;
   };
 }
