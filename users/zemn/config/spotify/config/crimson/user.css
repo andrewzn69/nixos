@@ -414,6 +414,28 @@ img[src*="images/equaliser-animated"] {
   background-color: var(--spice-text);
 }
 
+/* border widths snap to whole screen pixels, offsets round differently per toggle at fractional zoom */
+.x-toggle-wrapper .x-toggle-indicatorWrapper {
+  box-sizing: border-box;
+  border: 3px solid transparent;
+}
+
+/* knob fills inside of border, its width follows its height */
+.x-toggle-wrapper .x-toggle-indicator {
+  top: 0;
+  left: 0;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1;
+  background-color: var(--spice-base);
+}
+
+.x-toggle-wrapper input:checked ~ .x-toggle-indicatorWrapper .x-toggle-indicator {
+  left: auto;
+  right: 0;
+  background-color: var(--spice-base);
+}
+
 /* outline keeps photo size, border would shrink it */
 #Desktop_PanelContainer_Id .main-avatar-image {
   outline: 2px solid var(--spice-surface1);
