@@ -15,7 +15,7 @@
     ./config/rofi
     ./config/terminal
     ./config/jellyfin-mpv-shim.nix
-    ./config/spotify.nix
+    ./config/spotify
   ];
 
   terminal = "kitty";

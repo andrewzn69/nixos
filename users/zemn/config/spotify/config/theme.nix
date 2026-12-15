@@ -1,5 +1,4 @@
 {
-  config,
   lib,
   osConfig,
   pkgs,
@@ -8,24 +7,12 @@
 }:
 
 let
-  cfg = config.programs.spicetify;
   spicePkgs = spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   ui = osConfig.theme.colors.ui;
   hex = role: lib.removePrefix "#" role.default;
 in
 {
-  imports = [ spicetify-nix.homeManagerModules.spicetify ];
-
   programs.spicetify = {
-    enable = lib.meta.availableOn pkgs.stdenv.hostPlatform cfg.spotifyPackage;
-    wayland = true;
-    enabledExtensions = with spicePkgs.extensions; [
-      fullAlbumDate
-      adblock
-      volumePercentage
-      beautifulLyrics
-      aiBandBlocker
-    ];
     theme = spicePkgs.themes.sleek;
     customColorScheme = {
       text = hex ui.global.normal.foreground;
