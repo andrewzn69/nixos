@@ -184,11 +184,96 @@ button:active,
   transform: translateY(-50%) !important;
 }
 
+/* keyboard focus stays visible without shadows */
+:focus-visible {
+  outline: 2px solid var(--spice-accent);
+  outline-offset: 2px;
+}
+
 /* each one paints a panel's background */
 .Root__main-view,
 .main-yourLibraryX-libraryContainer,
 .Root__right-sidebar-peek {
-  border: 2px solid var(--spice-surface2);
+  border: 2px solid var(--spice-surface1);
+}
+
+/* root prefix matches spotify's own selectors for home, later rule wins */
+.main-globalNav-historyButtons button,
+.main-topBar-buddyFeed,
+.Root__globalNav .main-globalNav-navLink {
+  background: var(--crimson-raised);
+  border: 2px solid var(--spice-surface1);
+}
+
+.main-globalNav-historyButtons button,
+.main-topBar-buddyFeed {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+.Root__globalNav .main-globalNav-navLink {
+  width: 48px;
+  height: 48px;
+  color: var(--spice-text);
+}
+
+.main-globalNav-historyButtons button:hover:not(:disabled),
+.main-topBar-buddyFeed:hover,
+.Root__globalNav .main-globalNav-navLink:hover {
+  background: var(--crimson-raised);
+  border-color: var(--spice-overlay0);
+  color: var(--spice-text);
+}
+
+/* photo fills inside of border */
+.main-userWidget-box,
+.main-userWidget-box:hover {
+  --crimson-tint: color-mix(in srgb, var(--spice-accent) 25%, var(--spice-base));
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: var(--crimson-tint);
+  border: 2px solid var(--crimson-tint);
+}
+
+.main-userWidget-box:hover {
+  border-color: var(--spice-overlay0);
+}
+
+.main-globalNav-searchInputContainer .main-topBar-searchBar,
+.main-globalNav-searchInputContainer:hover .main-topBar-searchBar {
+  background: var(--crimson-raised);
+  border: 2px solid var(--spice-surface1);
+}
+
+.main-globalNav-searchInputContainer .main-topBar-searchBar:focus {
+  background: var(--crimson-raised);
+  border-color: var(--spice-accent);
+}
+
+.main-globalNav-searchInputContainer .main-topBar-searchBar::placeholder {
+  color: var(--spice-misc);
+}
+
+/* library filter chips, fill and text come from tokens */
+.main-yourLibraryX-filterArea [aria-checked] {
+  border: 2px solid var(--spice-surface1);
+}
+
+.main-yourLibraryX-filterArea [aria-checked]:hover {
+  border-color: var(--spice-overlay0);
+}
+
+.main-yourLibraryX-filterArea [aria-checked="true"],
+.main-yourLibraryX-filterArea [aria-checked="true"]:hover {
+  border-color: var(--spice-accent);
+}
+
+/* fades at both ends of rows that scroll sideways */
+.search-searchCategory-contentArea::before,
+.search-searchCategory-contentArea::after {
+  background: none !important;
 }
 
 /* headers stay flat instead of glowing in cover colors */
@@ -200,6 +285,7 @@ button:active,
 
 .main-entityHeader-backgroundColor {
   background: var(--crimson-raised) !important;
+  border-bottom: 2px solid var(--spice-surface1);
 }
 
 .main-home-homeHeader {
@@ -209,4 +295,67 @@ button:active,
 /* sits over track rows once scrolled */
 .main-topBar-background {
   background: var(--spice-base) !important;
+}
+
+.main-trackList-trackListHeaderRow {
+  border-bottom: 2px solid var(--spice-surface1);
+  color: var(--spice-misc);
+}
+
+/* transparent edge keeps rows aligned with selected one */
+.main-trackList-trackListRow {
+  border: 0;
+  border-left: 2px solid transparent;
+}
+
+.main-trackList-trackListRow:hover,
+.main-trackList-trackListRow:focus-within {
+  background-color: var(--crimson-raised);
+}
+
+[role="row"][aria-selected="true"] .main-trackList-trackListRow {
+  background-color: var(--spice-surface0);
+  border-left-color: var(--spice-accent);
+}
+
+/* numbers line up in columns */
+.main-trackList-number,
+.main-trackList-duration,
+.playback-bar__progress-time-elapsed,
+.main-playbackBarRemainingTime-container {
+  --encore-body-font-stack: "IBM Plex Mono", monospace;
+  font-family: "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.player-controls__buttons button:not([data-testid="control-button-playpause"]) {
+  width: 40px;
+  height: 40px;
+  border: 2px solid transparent;
+}
+
+.player-controls__buttons button:not([data-testid="control-button-playpause"]):hover {
+  border-color: var(--spice-surface2);
+}
+
+/* seek and volume bars */
+.progress-bar {
+  --bg-color: var(--spice-surface2);
+  --fg-color: var(--spice-accent);
+  --is-active-fg-color: var(--spice-accent);
+  --progress-bar-height: 6px;
+}
+
+.progress-bar .progress-bar__slider {
+  display: flex;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  background-color: var(--spice-text);
+}
+
+/* outline keeps photo size, border would shrink it */
+#Desktop_PanelContainer_Id .main-avatar-image {
+  outline: 2px solid var(--spice-surface1);
+  outline-offset: -2px;
 }
