@@ -186,10 +186,20 @@ button:active,
 
 /* headers stay flat instead of glowing in cover colors */
 .main-actionBarBackground-background,
+.playlist-playlist-actionBarBackground-background,
 .main-entityHeader-overlay {
   display: none;
 }
 
 .main-entityHeader-backgroundColor {
   background: var(--crimson-raised) !important;
+}
+
+.main-home-homeHeader {
+  background: none !important;
+}
+
+/* sits over track rows once scrolled */
+.main-topBar-background {
+  background: var(--spice-base) !important;
 }
