@@ -184,6 +184,13 @@ button:active,
   transform: translateY(-50%) !important;
 }
 
+/* each one paints a panel's background */
+.Root__main-view,
+.main-yourLibraryX-libraryContainer,
+.Root__right-sidebar-peek {
+  border: 2px solid var(--spice-surface2);
+}
+
 /* headers stay flat instead of glowing in cover colors */
 .main-actionBarBackground-background,
 .playlist-playlist-actionBarBackground-background,
