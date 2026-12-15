@@ -1,40 +1,53 @@
 {
   lib,
   osConfig,
-  pkgs,
-  spicetify-nix,
   ...
 }:
 
 let
-  spicePkgs = spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-  ui = osConfig.theme.colors.ui;
-  hex = role: lib.removePrefix "#" role.default;
+  inherit (osConfig.theme.colors) palette ui;
+  hex = lib.removePrefix "#";
 in
 {
   programs.spicetify = {
-    theme = spicePkgs.themes.sleek;
+    theme = {
+      name = "crimson";
+      src = ./crimson;
+      # theme ships css only
+      injectThemeJs = false;
+    };
     customColorScheme = {
-      text = hex ui.global.normal.foreground;
-      subtext = hex ui.global.dark.foreground;
-      nav-active-text = hex ui.accent.normal;
-      main = hex ui.global.normal.background;
-      sidebar = hex ui.chrome.normal.background;
-      player = hex ui.chrome.normal.background;
-      card = hex ui.global.light.background;
-      shadow = hex ui.global.dark.background;
-      main-secondary = hex ui.global.dark.background;
-      button = hex ui.accent.normal;
-      button-secondary = hex ui.global.normal.foreground;
-      button-active = hex ui.highlight.button.background;
-      button-disabled = hex ui.global.light.background;
-      nav-active = hex ui.highlight.text.active.background;
-      play-button = hex ui.accent.normal;
-      tab-active = hex ui.selection.background;
-      notification = hex ui.tooltip.background;
-      notification-error = hex ui.status.error;
-      playback-bar = hex ui.accent.normal;
-      misc = hex ui.global.light.foreground;
+      # read by spotify's own css once spicetify swaps its colors
+      text = hex ui.global.normal.foreground.default;
+      subtext = hex ui.global.dark.foreground.default;
+      main = hex ui.global.normal.background.default;
+      main-elevated = hex ui.global.light.background.default;
+      highlight = hex ui.global.light.background.default;
+      highlight-elevated = hex ui.chrome.light.background.default;
+      sidebar = hex ui.global.dark.background.default;
+      player = hex ui.global.normal.background.default;
+      card = hex ui.global.light.background.default;
+      shadow = hex ui.global.dark.background.default;
+      button = hex ui.accent.normal.default;
+      button-active = hex ui.accent.normal.default;
+      button-disabled = hex palette.gray.dim;
+      tab-active = hex ui.selection.background.default;
+      notification = hex ui.tooltip.background.default;
+      notification-error = hex ui.status.error.default;
+      misc = hex palette.gray.normal;
+
+      # read by user.css
+      frame = hex ui.global.dark.background.default;
+      base = hex ui.global.normal.background.default;
+      surface0 = hex ui.global.light.background.default;
+      surface1 = hex ui.chrome.light.background.default;
+      surface2 = hex ui.border.normal.default;
+      overlay0 = hex palette.black.bright;
+      accent = hex ui.accent.normal.default;
+      error = hex ui.status.error.default;
+      warning = hex ui.status.warning.default;
+      success = hex ui.status.success.default;
+      info = hex ui.status.info.default;
     };
   };
 }

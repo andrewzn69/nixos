@@ -1,0 +1,195 @@
+:root {
+  /* halfway between panel and surface, theme has no role for it */
+  --crimson-raised: color-mix(in srgb, var(--spice-base), var(--spice-surface0));
+
+  --encore-body-font-stack: "IBM Plex Sans", sans-serif;
+  --encore-title-font-stack: "IBM Plex Sans", sans-serif;
+  --encore-variable-font-stack: "IBM Plex Sans", sans-serif;
+
+  /* encore buttons grow on hover otherwise */
+  --encore-button-hover-scale: 1;
+}
+
+/* panels, menus and window frame */
+.encore-dark-theme,
+.encore-dark-theme .encore-base-set,
+.encore-dark-theme .encore-app-frame-set,
+.encore-dark-theme .encore-muted-accent-set,
+.encore-dark-theme .encore-inverted-dark-set,
+.encore-dark-theme .encore-over-media-set {
+  --background-base: var(--spice-base);
+  --background-highlight: var(--crimson-raised);
+  --background-press: var(--spice-surface0);
+  --background-elevated-base: var(--spice-surface0);
+  --background-elevated-highlight: var(--spice-surface1);
+  --background-elevated-press: var(--spice-surface2);
+  --background-tinted-base: var(--crimson-raised);
+  --background-tinted-highlight: var(--spice-surface0);
+  --background-tinted-press: var(--spice-surface1);
+  --text-base: var(--spice-text);
+  --text-subdued: var(--spice-subtext);
+  --text-bright-accent: var(--spice-accent);
+  --text-negative: var(--spice-error);
+  --text-warning: var(--spice-warning);
+  /* spotify's positive shares its brand green with bright accent */
+  --text-positive: var(--spice-accent);
+  --text-announcement: var(--spice-info);
+  --essential-base: var(--spice-text);
+  --essential-subdued: var(--spice-overlay0);
+  --essential-bright-accent: var(--spice-accent);
+  --essential-negative: var(--spice-error);
+  --essential-warning: var(--spice-warning);
+  --essential-positive: var(--spice-accent);
+  --essential-announcement: var(--spice-info);
+  --decorative-base: var(--spice-text);
+  --decorative-subdued: var(--spice-surface1);
+}
+
+.encore-dark-theme .encore-app-frame-set,
+.encore-dark-theme .encore-muted-accent-set {
+  --background-base: var(--spice-frame);
+}
+
+/* filled buttons and badges */
+.encore-dark-theme .encore-bright-accent-set,
+.encore-dark-theme .encore-positive-set,
+.encore-dark-theme .encore-inverted-set,
+.encore-dark-theme .encore-inverted-light-set {
+  --crimson-fill: var(--spice-accent);
+}
+
+.encore-dark-theme .encore-negative-set {
+  --crimson-fill: var(--spice-error);
+}
+
+.encore-dark-theme .encore-warning-set {
+  --crimson-fill: var(--spice-warning);
+}
+
+.encore-dark-theme .encore-announcement-set {
+  --crimson-fill: var(--spice-info);
+}
+
+.encore-dark-theme .encore-bright-accent-set,
+.encore-dark-theme .encore-positive-set,
+.encore-dark-theme .encore-inverted-set,
+.encore-dark-theme .encore-inverted-light-set,
+.encore-dark-theme .encore-negative-set,
+.encore-dark-theme .encore-warning-set,
+.encore-dark-theme .encore-announcement-set {
+  --crimson-on-fill: var(--spice-base);
+}
+
+/* banners, status color on a tint of itself */
+.encore-dark-theme .encore-negative-subdued-set {
+  --crimson-on-fill: var(--spice-error);
+}
+
+.encore-dark-theme .encore-warning-subdued-set {
+  --crimson-on-fill: var(--spice-warning);
+}
+
+.encore-dark-theme .encore-positive-subdued-set {
+  --crimson-on-fill: var(--spice-success);
+}
+
+.encore-dark-theme .encore-announcement-subdued-set {
+  --crimson-on-fill: var(--spice-info);
+}
+
+.encore-dark-theme .encore-negative-subdued-set,
+.encore-dark-theme .encore-warning-subdued-set,
+.encore-dark-theme .encore-positive-subdued-set,
+.encore-dark-theme .encore-announcement-subdued-set {
+  --crimson-fill: color-mix(in srgb, var(--crimson-on-fill) 25%, var(--spice-base));
+}
+
+.encore-dark-theme .encore-bright-accent-set,
+.encore-dark-theme .encore-positive-set,
+.encore-dark-theme .encore-inverted-set,
+.encore-dark-theme .encore-inverted-light-set,
+.encore-dark-theme .encore-negative-set,
+.encore-dark-theme .encore-warning-set,
+.encore-dark-theme .encore-announcement-set,
+.encore-dark-theme .encore-negative-subdued-set,
+.encore-dark-theme .encore-warning-subdued-set,
+.encore-dark-theme .encore-positive-subdued-set,
+.encore-dark-theme .encore-announcement-subdued-set {
+  --crimson-fill-hover: color-mix(in srgb, var(--crimson-fill) 80%, var(--spice-text));
+  --crimson-fill-press: color-mix(in srgb, var(--crimson-fill) 80%, var(--spice-base));
+  --background-base: var(--crimson-fill);
+  --background-highlight: var(--crimson-fill-hover);
+  --background-press: var(--crimson-fill-press);
+  --background-elevated-base: var(--crimson-fill);
+  --background-elevated-highlight: var(--crimson-fill-hover);
+  --background-elevated-press: var(--crimson-fill-press);
+  --background-tinted-base: var(--crimson-fill);
+  --background-tinted-highlight: var(--crimson-fill-hover);
+  --background-tinted-press: var(--crimson-fill-press);
+  --text-base: var(--crimson-on-fill);
+  --text-subdued: var(--crimson-on-fill);
+  --text-bright-accent: var(--crimson-on-fill);
+  --text-negative: var(--crimson-on-fill);
+  --text-warning: var(--crimson-on-fill);
+  --text-positive: var(--crimson-on-fill);
+  --text-announcement: var(--crimson-on-fill);
+  --essential-base: var(--crimson-on-fill);
+  --essential-subdued: var(--crimson-on-fill);
+  --essential-bright-accent: var(--crimson-on-fill);
+  --essential-negative: var(--crimson-on-fill);
+  --essential-warning: var(--crimson-on-fill);
+  --essential-positive: var(--crimson-on-fill);
+  --essential-announcement: var(--crimson-on-fill);
+  --decorative-base: var(--crimson-on-fill);
+  --decorative-subdued: var(--crimson-fill-press);
+}
+
+/* square corners and no shadows, depth comes from colors and borders */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+* {
+  cursor: default !important;
+}
+
+/* text fields and resize bars keep their own cursor */
+input:not([type="range"], [type="checkbox"]),
+textarea,
+[contenteditable="true"] {
+  cursor: text !important;
+}
+
+.LayoutResizer__resize-bar,
+.LayoutResizer__resize-overlay {
+  cursor: col-resize !important;
+}
+
+/* no zoom on hover or press */
+button:hover,
+button:active,
+[role="button"]:hover,
+[role="button"]:active,
+.main-actionBar-ActionBarPlayButtonContainer:hover,
+.main-nowPlayingView-actionButtonShow:hover {
+  transform: none !important;
+}
+
+/* keeps its vertical centering, substring survives encore version prefix */
+[class*="dialog-full-screen__close-button"]:hover,
+[class*="dialog-full-screen__close-button"]:active {
+  transform: translateY(-50%) !important;
+}
+
+/* headers stay flat instead of glowing in cover colors */
+.main-actionBarBackground-background,
+.main-entityHeader-overlay {
+  display: none;
+}
+
+.main-entityHeader-backgroundColor {
+  background: var(--crimson-raised) !important;
+}
