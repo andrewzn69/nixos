@@ -203,6 +203,16 @@ button:active,
   border: 2px solid var(--spice-surface1);
 }
 
+/* room for native window buttons, hide-window-controls extension hides them */
+.main-globalNav-historyButtonsSpacer {
+  display: none;
+}
+
+.main-globalNav-historyButtonsWrapper {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+}
+
 /* root prefix matches spotify's own selectors for home, later rule wins */
 .main-globalNav-historyButtons button,
 .main-topBar-buddyFeed,
