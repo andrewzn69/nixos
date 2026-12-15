@@ -8,7 +8,6 @@ in
     fullAlbumDate
     adblock
     volumePercentage
-    beautifulLyrics
     aiBandBlocker
   ];
 }
