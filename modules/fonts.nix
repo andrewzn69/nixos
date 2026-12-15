@@ -9,6 +9,7 @@
       noto-fonts-color-emoji
       corefonts
       cantarell-fonts
+      ibm-plex
       # TODO: add CartographCF later
     ];
 
