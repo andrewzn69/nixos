@@ -5,9 +5,15 @@
   --encore-body-font-stack: "IBM Plex Sans", sans-serif;
   --encore-title-font-stack: "IBM Plex Sans", sans-serif;
   --encore-variable-font-stack: "IBM Plex Sans", sans-serif;
+  --encore-bodyMono-font-stack: "IBM Plex Mono", monospace;
 
   /* encore buttons grow on hover otherwise */
   --encore-button-hover-scale: 1;
+}
+
+/* plex reads thin at regular weight, bold labels and headers keep their own */
+.encore-text-body-medium {
+  font-weight: 500;
 }
 
 /* panels, menus and window frame */
@@ -274,23 +280,14 @@ button:active,
   border-color: var(--spice-accent);
 }
 
-/* transparent edge keeps rows aligned with selected one */
-.main-yourLibraryX-listItem {
+/* box inside each row paints its background, transparent edge keeps rows aligned */
+.main-yourLibraryX-library .main-yourLibraryX-listItem > [role="gridcell"] > * {
   border-left: 4px solid transparent;
 }
 
-.main-yourLibraryX-listItem[aria-selected="true"] {
+.main-yourLibraryX-library .main-yourLibraryX-listItem[aria-selected="true"] > [role="gridcell"] > * {
   background-color: var(--spice-surface0);
   border-left-color: var(--spice-accent);
-}
-
-.main-yourLibraryX-listItem .encore-text-body-medium {
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.main-yourLibraryX-listItem .encore-text-body-small {
-  font-size: 12.5px;
 }
 
 /* fades at both ends of rows that scroll sideways */
