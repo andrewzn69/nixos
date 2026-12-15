@@ -256,6 +256,10 @@ button:active,
   color: var(--spice-misc);
 }
 
+.main-globalNav-browseButtonWrapper {
+  display: none;
+}
+
 /* library filter chips, fill and text come from tokens */
 .main-yourLibraryX-filterArea [aria-checked] {
   border: 2px solid var(--spice-surface1);
@@ -268,6 +272,25 @@ button:active,
 .main-yourLibraryX-filterArea [aria-checked="true"],
 .main-yourLibraryX-filterArea [aria-checked="true"]:hover {
   border-color: var(--spice-accent);
+}
+
+/* transparent edge keeps rows aligned with selected one */
+.main-yourLibraryX-listItem {
+  border-left: 4px solid transparent;
+}
+
+.main-yourLibraryX-listItem[aria-selected="true"] {
+  background-color: var(--spice-surface0);
+  border-left-color: var(--spice-accent);
+}
+
+.main-yourLibraryX-listItem .encore-text-body-medium {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.main-yourLibraryX-listItem .encore-text-body-small {
+  font-size: 12.5px;
 }
 
 /* fades at both ends of rows that scroll sideways */
@@ -305,7 +328,7 @@ button:active,
 /* transparent edge keeps rows aligned with selected one */
 .main-trackList-trackListRow {
   border: 0;
-  border-left: 2px solid transparent;
+  border-left: 4px solid transparent;
 }
 
 .main-trackList-trackListRow:hover,
@@ -316,6 +339,35 @@ button:active,
 [role="row"][aria-selected="true"] .main-trackList-trackListRow {
   background-color: var(--spice-surface0);
   border-left-color: var(--spice-accent);
+}
+
+/* playing animation ships as green images, accent bars cover them */
+img[src*="images/equaliser"] {
+  object-position: -9999px 0;
+  background:
+    linear-gradient(var(--spice-accent), var(--spice-accent)) left bottom / 3px 45% no-repeat,
+    linear-gradient(var(--spice-accent), var(--spice-accent)) center bottom / 3px 45% no-repeat,
+    linear-gradient(var(--spice-accent), var(--spice-accent)) right bottom / 3px 45% no-repeat;
+}
+
+img[src*="images/equaliser-animated"] {
+  animation: crimson-equaliser 0.9s steps(4, end) infinite alternate;
+}
+
+@keyframes crimson-equaliser {
+  from {
+    background-size: 3px 25%, 3px 100%, 3px 60%;
+  }
+
+  to {
+    background-size: 3px 100%, 3px 40%, 3px 90%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img[src*="images/equaliser-animated"] {
+    animation: none;
+  }
 }
 
 /* numbers line up in columns */
