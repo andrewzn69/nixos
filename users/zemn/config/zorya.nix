@@ -214,7 +214,7 @@
               app = "#767161";
               summary = "#D2C4A1";
               body = "#8C8570";
-              timer = "#4D4C44";
+              timer = "#B36656";
             };
             fonts = {
               sizeSummary = 13;
