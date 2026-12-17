@@ -45,7 +45,7 @@
           };
           "HDMI-A-1" = {
             left = [ "hyprland-workspaces" ];
-            center = [ "spotify" ];
+            center = [ "player" ];
             right = [ "clock" ];
           };
           "DP-3" = {
