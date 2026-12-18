@@ -18,6 +18,7 @@
 
       credential.helper = "${pkgs.gitFull}/libexec/git-core/git-credential-libsecret";
       init.defaultBranch = "master";
+      push.autoSetupRemote = true;
       diff.tool = "nvimdiff";
       core = {
         editor = "nvim";
