@@ -21,6 +21,7 @@
     ../../modules/apps.nix
     ../../modules/file-browser
     ../../modules/fonts.nix
+    ../../modules/emoji.nix
     ../../modules/keyring.nix
     ../../modules/gnupg.nix
     ../../modules/email.nix
@@ -33,6 +34,8 @@
     name = "monochrome";
     variant = "dark";
   };
+
+  emoji = "apple";
 
   system.stateVersion = "26.11";
 }
