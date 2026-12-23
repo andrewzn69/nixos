@@ -14,7 +14,6 @@
     ./config/hyprland/config/startup-desktop.nix
     ./config/hyprland/config/wallpaper-desktop.nix
 
-    ./config/zorya.nix
     ./config/zorya-desktop.nix
 
     nvim.homeModules.default

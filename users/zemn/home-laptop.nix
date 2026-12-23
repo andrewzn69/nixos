@@ -14,7 +14,6 @@
     ./config/hyprland/config/keybinds-laptop.nix
     ./config/hyprland/config/touchpad.nix
 
-    ./config/zorya.nix
     ./config/zorya-laptop.nix
 
     nvim.homeModules.default
