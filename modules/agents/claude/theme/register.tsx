@@ -8,7 +8,7 @@ type ColorPair = {
 type ThemeColors = {
 	ui: {
 		chrome: { normal: ColorPair }
-		global: { dark: ColorPair }
+		highlight: { text: { active: ColorPair } }
 	}
 }
 
@@ -36,12 +36,12 @@ export const register: Register = on => {
 
 		return (
 			<Box
-				backgroundColor={ui.chrome.normal.background.default}
+				backgroundColor={ui.highlight.text.active.background.default}
 				paddingX={2}
 				paddingY={1}
 				marginTop={1}
 			>
-				<Text color={ui.chrome.normal.foreground.default}>{e.props.text}</Text>
+				<Text color={ui.highlight.text.active.foreground.default}>{e.props.text}</Text>
 			</Box>
 		)
 	})
@@ -55,7 +55,7 @@ export const register: Register = on => {
 		const { Box } = $.ui.resolve(e)
 
 		return (
-			<Box backgroundColor={ui.global.dark.background.default}>
+			<Box backgroundColor={ui.chrome.normal.background.default}>
 				{await next(e)}
 			</Box>
 		)
