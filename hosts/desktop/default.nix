@@ -25,6 +25,7 @@
     ../../modules/apps.nix
     ../../modules/file-browser
     ../../modules/fonts.nix
+    ../../modules/emoji.nix
     ../../modules/keyring.nix
     ../../modules/gnupg.nix
     ../../modules/email.nix
@@ -40,6 +41,8 @@
     name = "crimson";
     variant = "dark";
   };
+
+  emoji = "twemoji";
 
   services.hardware.openrgb.enable = true;
 
