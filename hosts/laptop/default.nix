@@ -30,7 +30,7 @@
   fileBrowser = "thunar";
 
   theme = {
-    name = "crimson";
+    name = "monochrome";
     variant = "dark";
   };
 
