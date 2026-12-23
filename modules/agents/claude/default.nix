@@ -24,7 +24,10 @@ let
   };
 in
 {
-  imports = [ ./cleanup.nix ];
+  imports = [
+    ./cleanup.nix
+    ./theme
+  ];
 
   home.packages = [
     claude-code-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
