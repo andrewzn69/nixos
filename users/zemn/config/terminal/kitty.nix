@@ -1,4 +1,13 @@
-{ lib, config, ... }:
+{
+  lib,
+  config,
+  osConfig,
+  ...
+}:
+
+let
+  inherit (osConfig.theme.colors) palette ui;
+in
 
 lib.mkIf (config.terminal == "kitty") {
   programs.kitty = {
@@ -36,39 +45,39 @@ lib.mkIf (config.terminal == "kitty") {
       italic_font = "auto";
       font_size = "11.0";
 
-      foreground = "#EBDBB2";
-      background = "#171A1C"; # for some reason, `#171A1C` renders as `#1D2022`
-      selection_foreground = "#EBDBB2";
-      selection_background = "#2F3131";
+      foreground = ui.global.normal.foreground.default;
+      background = ui.global.normal.background.default; # kitty renders this lighter for some reason
+      selection_foreground = ui.selection.foreground.default;
+      selection_background = ui.selection.background.default;
 
-      cursor = "#D2C4A1";
-      cursor_text_color = "#171A1C";
+      cursor = palette.white.dim;
+      cursor_text_color = ui.cursor.normal.foreground.default;
 
-      url_color = "#B36656";
+      url_color = ui.link.normal.foreground.default;
 
-      active_border_color = "#B36656";
-      inactive_border_color = "#2F3131";
-      bell_border_color = "#D79921";
+      active_border_color = ui.accent.normal.default;
+      inactive_border_color = ui.border.normal.default;
+      bell_border_color = ui.status.warning.default;
 
       wayland_titlebar_color = "background";
 
       # 16 terminal colors
-      color0 = "#171A1C";
-      color8 = "#4D4C44";
-      color1 = "#CC241D";
-      color9 = "#CC241D";
-      color2 = "#98971A";
-      color10 = "#98971A";
-      color3 = "#D79921";
-      color11 = "#D79921";
-      color4 = "#458588";
-      color12 = "#458588";
-      color5 = "#B16286";
-      color13 = "#B16286";
-      color6 = "#689D6A";
-      color14 = "#689D6A";
-      color7 = "#A49B81";
-      color15 = "#A49B81";
+      color0 = palette.black.normal;
+      color1 = palette.red.normal;
+      color2 = palette.green.normal;
+      color3 = palette.yellow.normal;
+      color4 = palette.blue.normal;
+      color5 = palette.magenta.normal;
+      color6 = palette.cyan.normal;
+      color7 = palette.gray.bright;
+      color8 = palette.black.bright;
+      color9 = palette.red.bright;
+      color10 = palette.green.bright;
+      color11 = palette.yellow.bright;
+      color12 = palette.blue.bright;
+      color13 = palette.magenta.bright;
+      color14 = palette.cyan.bright;
+      color15 = palette.white.bright;
     };
 
     keybindings = {
