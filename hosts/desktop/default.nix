@@ -8,7 +8,7 @@
     ./disks.nix
 
     # shared
-    ../../modules/agents.nix
+    ../../modules/agents
     ../../modules/base.nix
     ../../modules/shell
     ../../modules/tools.nix
