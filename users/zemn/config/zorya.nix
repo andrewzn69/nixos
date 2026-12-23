@@ -1,5 +1,8 @@
-{ zorya, ... }:
+{ osConfig, zorya, ... }:
 
+let
+  inherit (osConfig.theme.colors) palette ui;
+in
 {
   imports = [ zorya.homeManagerModules.default ];
 
@@ -11,15 +14,15 @@
 
       theme = {
         colors = {
-          background = "#171A1C";
-          surface = "#282C2D";
-          border = "#2F3131";
-          muted = "#2F3131";
-          text = "#EBDBB2";
-          primary = "#B36656";
-          secondary = "#98971A";
-          tertiary = "#458588";
-          icon = "#B36656";
+          background = ui.global.normal.background.default;
+          surface = ui.chrome.light.background.default;
+          border = ui.border.normal.default;
+          muted = ui.border.normal.default;
+          text = ui.global.normal.foreground.default;
+          primary = ui.accent.normal.default;
+          secondary = palette.green.normal;
+          tertiary = palette.blue.normal;
+          icon = ui.accent.normal.default;
         };
         fonts = {
           family = "Cantarell";
@@ -141,28 +144,28 @@
           weightAction = 700;
         };
         colors = {
-          background = "#171A1C";
-          surface = "#232628";
-          border = "#282C2D";
-          muted = "#2F3131";
-          text = "#EBDBB2";
-          primary = "#B36656";
-          icon = "#B36656";
-          app = "#A49B81";
-          summary = "#EBDBB2";
-          body = "rgba(235, 219, 178, 0.8)";
-          divider = "rgba(235, 219, 178, 0.08)";
-          timer = "#B36656";
-          link = "#B36656";
-          imageBorder = "rgba(235, 219, 178, 0.05)";
-          action = "#EBDBB2";
+          background = ui.global.normal.background.default;
+          surface = ui.global.light.background.default;
+          border = ui.chrome.light.background.default;
+          muted = ui.border.normal.default;
+          text = ui.global.normal.foreground.default;
+          primary = ui.accent.normal.default;
+          icon = ui.accent.normal.default;
+          app = ui.global.dark.foreground.default;
+          summary = ui.global.normal.foreground.default;
+          body = palette.white.dim;
+          divider = ui.chrome.light.background.default;
+          timer = ui.accent.normal.default;
+          link = ui.accent.normal.default;
+          imageBorder = ui.global.light.background.default;
+          action = ui.global.normal.foreground.default;
           actionBackground = "transparent";
-          actionBorder = "#2F3131";
+          actionBorder = ui.border.normal.default;
           actionHover = "transparent";
-          mainAction = "#171A1C";
-          mainActionBackground = "#B36656";
-          mainActionHover = "#C47767";
-          sweep = "#B36656";
+          mainAction = ui.highlight.button.foreground.default;
+          mainActionBackground = ui.highlight.button.background.default;
+          mainActionHover = palette.brown.bright;
+          sweep = ui.accent.normal.default;
         };
         spacing = {
           margin = 16;
@@ -207,14 +210,14 @@
         urgency = {
           low = {
             colors = {
-              background = "#171A1C";
-              border = "#232628";
-              muted = "#232628";
-              icon = "#767161";
-              app = "#767161";
-              summary = "#D2C4A1";
-              body = "#8C8570";
-              timer = "#B36656";
+              background = ui.global.normal.background.default;
+              border = ui.global.light.background.default;
+              muted = ui.global.light.background.default;
+              icon = palette.gray.dim;
+              app = palette.gray.dim;
+              summary = palette.white.dim;
+              body = palette.gray.normal;
+              timer = ui.accent.normal.default;
             };
             fonts = {
               sizeSummary = 13;
@@ -223,8 +226,8 @@
           };
           critical = {
             colors = {
-              border = "#B36656";
-              app = "rgba(179, 102, 86, 0.8)";
+              border = ui.accent.normal.default;
+              app = palette.brown.dim;
             };
           };
         };
