@@ -13,7 +13,8 @@
     ../../modules/languages.nix
     ../../modules/containers.nix
     ../../modules/infra.nix
-    ../../modules/android.nix
+    ../../modules/theme
+    # ../../modules/android.nix
     ../../users/${user}
   ];
 
@@ -22,6 +23,11 @@
   services.spice-vdagentd.enable = true;
 
   shells = [ "fish" ];
+
+  theme = {
+    name = "crimson";
+    variant = "dark";
+  };
 
   system.stateVersion = "25.05";
 }
