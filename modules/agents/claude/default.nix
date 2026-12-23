@@ -26,7 +26,7 @@ in
 {
   imports = [
     ./cleanup.nix
-    ./theme
+    ./theme-colors.nix
   ];
 
   home.packages = [
