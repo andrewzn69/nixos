@@ -46,21 +46,6 @@ in
             center = [ "hyprland-workspaces" ];
             right = [ ];
           };
-          "HDMI-A-1" = {
-            left = [ "hyprland-workspaces" ];
-            center = [ "player" ];
-            right = [ "clock" ];
-          };
-          "DP-3" = {
-            left = [ "hyprland-workspaces" ];
-            center = [
-              "cpu"
-              "ram"
-              "disk"
-              "network"
-            ];
-            right = [ "clock" ];
-          };
         };
         spacing = {
           padding = 0;
@@ -127,7 +112,6 @@ in
 
       notifications = {
         enabled = true;
-        monitor = "DP-3";
         corner = "top-right";
         width = 240;
         maxChars = 30;
