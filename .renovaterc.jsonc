@@ -6,5 +6,25 @@
 	"prBodyTemplate": "{{{header}}}{{{table}}}{{{warnings}}}{{{notes}}}{{{replace '<details>' '<details open>' changelogs}}}{{{controls}}}{{{footer}}}",
 	"nix": { "enabled": true },
 	// hosted renovate does not run often enough for preset's shorter schedule
-	"lockFileMaintenance": { "schedule": ["* 0-7 * * 1"] }
+	"lockFileMaintenance": { "schedule": ["* 0-7 * * 1"] },
+	"customManagers": [
+		{
+			"customType": "regex",
+			"description": "Update versions below a `# renovate:` comment",
+			"managerFilePatterns": ["**/*.nix"],
+			"matchStrings": [
+				"# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: versioning=(?<versioning>\\S+))?\\s+version = \"(?<currentValue>.+)\";"
+			],
+			"extractVersionTemplate": "^v?(?<version>.+)$"
+		}
+	],
+	"packageRules": [
+		{
+			"description": "Remind to update hashes",
+			"matchManagers": ["custom.regex"],
+			"prBodyNotes": [
+				"Update each `hash` for `{{{depName}}}` in `{{{packageFile}}}` before merging. With an old `hash` Nix keeps old files and CI still passes."
+			]
+		}
+	]
 }

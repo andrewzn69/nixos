@@ -13,6 +13,7 @@ let
 
   pwsp = pkgs.rustPlatform.buildRustPackage rec {
     pname = "pwsp";
+    # renovate: datasource=github-releases depName=arabianq/pipewire-soundpad
     version = "1.12.4";
 
     src = pkgs.fetchFromGitHub {
