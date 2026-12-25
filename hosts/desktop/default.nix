@@ -22,6 +22,7 @@
     ../../modules/audio.nix
     ../../modules/soundboard.nix
     ../../modules/gaming.nix
+    ../../modules/remote-gaming/sunshine.nix
     ../../modules/apps.nix
     ../../modules/file-browser
     ../../modules/fonts.nix
@@ -43,6 +44,8 @@
   };
 
   emoji = "twemoji";
+
+  remoteGaming.apps = [ "gta6" ];
 
   services.hardware.openrgb.enable = true;
 
