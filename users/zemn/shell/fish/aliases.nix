@@ -43,6 +43,6 @@
     ta = "terraform apply .tfplan";
 
     # nixos
-    up = "nix flake update --flake ~/.config/nixos && sudo nixos-rebuild switch --flake ~/.config/nixos#(hostname)";
+    up = "git -C ~/.config/nixos pull --ff-only && sudo nixos-rebuild switch --flake ~/.config/nixos#(hostname)";
   };
 }
