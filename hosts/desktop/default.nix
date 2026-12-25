@@ -45,7 +45,10 @@
 
   emoji = "twemoji";
 
-  remoteGaming.apps = [ "gta6" ];
+  remoteGaming = {
+    apps = [ "gta6" ];
+    monitor = "HDMI-A-1";
+  };
 
   services.hardware.openrgb.enable = true;
 
