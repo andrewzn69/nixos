@@ -23,6 +23,7 @@
     ../../modules/soundboard.nix
     ../../modules/gaming.nix
     ../../modules/remote-gaming/sunshine.nix
+    ../../modules/openrgb.nix
     ../../modules/apps.nix
     ../../modules/file-browser
     ../../modules/fonts.nix
@@ -49,8 +50,6 @@
     apps = [ "gta6" ];
     monitor = "HDMI-A-1";
   };
-
-  services.hardware.openrgb.enable = true;
 
   system.stateVersion = "25.11";
 }
