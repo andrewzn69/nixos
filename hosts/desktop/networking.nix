@@ -4,6 +4,8 @@
   networking.hostName = "desktop";
   networking.networkmanager.enable = true;
 
+  networking.firewall.trustedInterfaces = [ "tailscale0" ];
+
   # tailscale client: uses dev as exit node and accepts advertised subnet routes
   services.tailscale = {
     enable = true;
