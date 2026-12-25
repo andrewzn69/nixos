@@ -5,13 +5,13 @@
       {
         output = "eDP-1";
         mode = "preferred";
-        position = "auto";
+        position = "0x0";
         scale = 2;
       }
       {
         output = "";
-        mode = "preferred";
-        position = "auto";
+        mode = "highres";
+        position = "auto-center-up";
         scale = 1;
       }
     ];
