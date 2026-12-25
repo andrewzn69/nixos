@@ -20,12 +20,12 @@ let
       owner = "arabianq";
       repo = "pipewire-soundpad";
       tag = "v${version}";
-      hash = "sha256-7uKZRY9IKVXaoh48NFLVlKj5I/LYJ6TUYGWvWA9Wa+0=";
+      hash = "sha256-GkmNGWE4pNC1mzLTfMWN+i88bsg56gxdolyPvtstY4c=";
     };
 
     cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
       inherit pname version src;
-      hash = "sha256-LeHW+GXwvEOPquIhTx0k6yTG1AmxgdHcNSmIBjRQPnA=";
+      hash = "sha256-7J8U92KiC89UzxPs3GJ71nxKBkPtN6tHqJ4GCW6ZYog=";
     };
 
     # daemon and cli only, the gui is not used
