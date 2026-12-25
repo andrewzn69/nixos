@@ -20,6 +20,7 @@
     ../../modules/bluetooth.nix
     ../../modules/apps.nix
     ../../modules/file-browser
+    ../../modules/remote-gaming/moonlight.nix
     ../../modules/fonts.nix
     ../../modules/emoji.nix
     ../../modules/keyring.nix
@@ -36,6 +37,11 @@
   };
 
   emoji = "apple";
+
+  remoteGaming = {
+    host = "100.64.100.2";
+    apps = [ "gta6" ];
+  };
 
   system.stateVersion = "26.11";
 }
