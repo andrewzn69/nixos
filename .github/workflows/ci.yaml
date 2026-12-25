@@ -1,0 +1,42 @@
+---
+# yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - master
+  push:
+    branches:
+      - master
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  evaluate-hosts:
+    name: Evaluate hosts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+        with:
+          enable_kvm: false
+          set_as_trusted_user: false
+
+      # drvPath makes nix check every package that each host needs
+      - name: Evaluate every host
+        run: >-
+          nix eval --json --no-update-lock-file .#nixosConfigurations
+          --apply 'builtins.mapAttrs (_: host: host.config.system.build.toplevel.drvPath)'
