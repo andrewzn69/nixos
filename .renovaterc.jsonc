@@ -1,0 +1,10 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["config:best-practices"],
+	"assignees": ["andrewzn69"],
+	// release notes expanded and config description left out
+	"prBodyTemplate": "{{{header}}}{{{table}}}{{{warnings}}}{{{notes}}}{{{replace '<details>' '<details open>' changelogs}}}{{{controls}}}{{{footer}}}",
+	"nix": { "enabled": true },
+	// hosted renovate does not run often enough for preset's shorter schedule
+	"lockFileMaintenance": { "schedule": ["* 0-7 * * 1"] }
+}
