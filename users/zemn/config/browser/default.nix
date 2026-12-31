@@ -11,7 +11,10 @@ let
   extensions = import ./config/extensions.nix;
 in
 {
-  imports = [ zen-browser.homeModules.twilight ];
+  imports = [
+    zen-browser.homeModules.twilight
+    ./i2p.nix
+  ];
 
   programs.zen-browser = {
     enable = true;
