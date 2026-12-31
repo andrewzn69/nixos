@@ -31,6 +31,7 @@
     ../../modules/keyring.nix
     ../../modules/gnupg.nix
     ../../modules/email.nix
+    ../../modules/i2p.nix
   ];
 
   shells = [
